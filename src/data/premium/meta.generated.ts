@@ -151,5 +151,70 @@ export const META_PREMIUM: Record<string, LeconMeta[]> = {
         "langage": "c"
       }
     }
+  ],
+  "langages-pascal-et-c/tableaux-et-chaines": [
+    {
+      "slug": "les-tableaux-en-c",
+      "titre": "Les tableaux à une dimension",
+      "duree": "35 min",
+      "objectifs": [
+        "Déclarer et initialiser un tableau en C et en Pascal",
+        "Accéder à une case par son indice (qui commence à 0 en C)",
+        "Parcourir un tableau avec une boucle for",
+        "Calculer une somme, une moyenne, un maximum"
+      ],
+      "exercice": {
+        "id": "c-meilleure-note",
+        "titre": "La meilleure note",
+        "langage": "c"
+      }
+    },
+    {
+      "slug": "rechercher-et-trier",
+      "titre": "Rechercher et trier dans un tableau",
+      "duree": "40 min",
+      "objectifs": [
+        "Rechercher une valeur dans un tableau (recherche séquentielle)",
+        "Échanger deux cases avec une variable temporaire",
+        "Trier un tableau par sélection et par la méthode des bulles",
+        "Faire la trace d'un tri, comme au BTS"
+      ],
+      "exercice": {
+        "id": "c-tri-croissant",
+        "titre": "Trier une liste de prix",
+        "langage": "c"
+      }
+    },
+    {
+      "slug": "les-tableaux-a-deux-dimensions",
+      "titre": "Les tableaux à deux dimensions (matrices)",
+      "duree": "30 min",
+      "objectifs": [
+        "Déclarer une matrice : lignes et colonnes",
+        "Parcourir une matrice avec deux boucles imbriquées",
+        "Calculer des totaux par ligne et par colonne"
+      ],
+      "exercice": {
+        "id": "c-moyennes-etudiants",
+        "titre": "La moyenne de chaque étudiant",
+        "langage": "c"
+      }
+    },
+    {
+      "slug": "les-chaines-de-caracteres",
+      "titre": "Les chaînes de caractères",
+      "duree": "35 min",
+      "objectifs": [
+        "Comprendre qu'une chaîne est un tableau de char terminé par \\0",
+        "Lire une chaîne avec scanf, gets et fgets",
+        "Utiliser string.h : strlen, strcpy, strcat, strcmp",
+        "Parcourir une chaîne caractère par caractère"
+      ],
+      "exercice": {
+        "id": "c-mot-majuscules",
+        "titre": "Longueur et majuscules",
+        "langage": "c"
+      }
+    }
   ]
 }

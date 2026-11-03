@@ -35,7 +35,7 @@ npm run test:base  # vérifie les règles de sécurité de la base (57 tests)
   - Méthodologie Merise : chapitres 1 et 2 (système d'information, dictionnaire des données)
   - Base de données (premium) : chapitres 5 et 6 (Requêtes SELECT, Jointures et regroupements)
   - Web : chapitres 1 et 2 (HTML, CSS)
-  - Langages Pascal et C : chapitres 1 et 2 gratuits (compilation, syntaxe de base), chapitre 3 premium (conditions et boucles)
+  - Langages Pascal et C : chapitres 1 et 2 gratuits (compilation, syntaxe de base), chapitres 3 et 4 premium (conditions et boucles, tableaux et chaînes)
 - Terminal SQL intégré (SQLite dans le navigateur, base d'exemple « Scolarité ») : exemples exécutables dans les leçons et exercices corrigés automatiquement
 - Résumés vidéo enrichis : chaque résumé se termine par 2 exemples concrets (situation réelle → solution → résultat) et un défi « À toi de jouer » avec temps de réflexion ; format vertical 9:16 sur téléphone
 - Éditeur HTML / CSS avec aperçu en direct et vérification automatique de la page

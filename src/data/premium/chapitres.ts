@@ -24,4 +24,8 @@ export const CHAPITRES_PREMIUM: Record<string, () => Promise<Lecon[]>> = {
     const [{ leconsConditionsBouclesC }, { exemplesCPremium }] = await Promise.all([import('../c/chapitre3-conditions-boucles'), import('../exemples/c-premium')])
     return preparerLecons(leconsConditionsBouclesC, exemplesCPremium)
   },
+  'langages-pascal-et-c/tableaux-et-chaines': async () => {
+    const [{ leconsTableauxChainesC }, { exemplesCPremium }] = await Promise.all([import('../c/chapitre4-tableaux-chaines'), import('../exemples/c-premium')])
+    return preparerLecons(leconsTableauxChainesC, exemplesCPremium)
+  },
 }
