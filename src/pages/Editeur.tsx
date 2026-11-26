@@ -101,7 +101,9 @@ function Editeur({ trouve, langageLibre }: { trouve?: ExerciceTrouve; langageLib
   const [tableAttendue, setTableAttendue] = useState<TableResultat | null>(null)
   const { resultat, enCours, executer, reussi } = useExecution(exercice, langageLibre)
 
-  useEffect(() => ecrire(cle, code), [cle, code])
+  useEffect(() => {
+    ecrire(cle, code)
+  }, [cle, code])
 
   // Pour un exercice SQL, le résultat attendu est celui de la solution
   useEffect(() => {

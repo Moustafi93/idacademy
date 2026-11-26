@@ -585,13 +585,18 @@ function OngletReglages() {
   // Essai
   const [essai, setEssai] = useState<{ code_essai: string; jours_essai: string } | null>(null)
   useEffect(() => {
-    if (demo) return setEssai(parametresDemo())
+    if (demo) {
+      setEssai(parametresDemo())
+      return
+    }
     supabase?.rpc('lire_parametres_admin').then(({ data }) => setEssai(data as { code_essai: string; jours_essai: string }))
   }, [demo])
 
   // Paiement et contact
   const [valeurs, setValeurs] = useState<Partial<ValeursReglages>>(reglages.enregistrees)
-  useEffect(() => setValeurs(reglages.enregistrees), [reglages.enregistrees])
+  useEffect(() => {
+    setValeurs(reglages.enregistrees)
+  }, [reglages.enregistrees])
 
   const afficher = (ok: boolean, texte: string) => {
     setMessage({ ok, texte })

@@ -107,6 +107,11 @@ export const BASES: Record<string, InfoBase> = {
       { table: 'note', cle: ['#matricule', '#code_matiere'], colonnes: ['note'] },
     ],
   },
+  vide: {
+    nom: 'Vide',
+    script: '',
+    schema: [],
+  },
   inscription_brute: {
     nom: 'Inscriptions (non normalisée)',
     script: BASE_INSCRIPTION_BRUTE,

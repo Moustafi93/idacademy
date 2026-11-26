@@ -70,7 +70,9 @@ export function EnTete() {
 export function MiseEnPage() {
   const reglages = useReglages()
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="min-h-screen px-4 pb-14 pt-5 sm:px-6">

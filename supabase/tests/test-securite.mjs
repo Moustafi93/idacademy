@@ -283,7 +283,11 @@ verifier('le serveur (webhook) peut valider', json(r)?.ok === true, JSON.stringi
 // 10. Contenu premium généré + opérations du serveur (fonctions Djamo)
 await db.exec(fs.readFileSync('supabase/contenu_premium.sql', 'utf8'))
 r = await en(B, "select cle, jsonb_array_length(lecons) as n, lecons->0->'exercice'->>'id' as ex from contenu_premium where cle like 'base-de-donnees/%' order by cle")
-verifier('contenu premium importé et lisible par un abonné', r.rows?.length === 2 && r.rows[0].n === 3, JSON.stringify(r))
+verifier(
+  'contenu premium importé et lisible par un abonné',
+  r.rows?.length >= 2 && r.rows.every((l) => l.n >= 1) && r.rows.some((l) => l.cle === 'base-de-donnees/requetes-select'),
+  JSON.stringify(r),
+)
 r = await en('anon', "select count(*)::int as n from contenu_premium")
 verifier('contenu premium invisible pour un visiteur', r.rows?.[0]?.n === 0)
 r = await en('service', `insert into paiements (user_id, formule, montant, jours, moyen) values ('${B}', 'mensuel', 3000, 31, 'djamo') returning id`)

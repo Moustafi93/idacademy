@@ -39,7 +39,8 @@ function traduireErreur(message: string): string {
     [/UNIQUE constraint failed: ([\w.]+)/, 'Doublon interdit : la valeur de « $1 » existe déjà (clé primaire ou contrainte UNIQUE).'],
     [/NOT NULL constraint failed: ([\w.]+)/, 'La colonne « $1 » est obligatoire (NOT NULL).'],
     [/CHECK constraint failed/, 'Une valeur ne respecte pas une contrainte CHECK de la table.'],
-    [/FOREIGN KEY constraint failed/, 'Clé étrangère invalide : la valeur référencée n\'existe pas.'],
+    [/FOREIGN KEY constraint failed/, 'Clé étrangère non respectée : soit la valeur référencée n\'existe pas (INSERT, UPDATE), soit tu supprimes ou modifies une ligne encore utilisée par une autre table (DELETE, UPDATE, DROP).'],
+    [/cannot modify (\w+) because it is a view/, '« $1 » est une vue : sur ce site (SQLite), on ne peut pas modifier une vue avec INSERT, UPDATE ou DELETE. Modifie la table d\'origine.'],
     [/ambiguous column name: (\w+)/, 'La colonne « $1 » existe dans plusieurs tables : précise la table (ex. etudiant.$1).'],
   ]
   for (const [motif, traduction] of regles) {
@@ -63,7 +64,23 @@ export async function executerSQL(requete: string, base = 'scolarite'): Promise<
     const modifiees = totalModifs() - avant
     return { table: null, message: `Requête exécutée. ${Math.max(modifiees, 0)} ligne(s) modifiée(s).`, erreur: null }
   } catch (e) {
-    return { table: null, message: null, erreur: traduireErreur(e instanceof Error ? e.message : String(e)) }
+    const brut = e instanceof Error ? e.message : String(e)
+    // ANY / ALL / SOME : valides en MySQL et Oracle, mais absents de SQLite (le moteur du site)
+    if (/syntax error/.test(brut) && /[<>=!]\s*(ANY|ALL|SOME)\s*\(/i.test(requete))
+      return {
+        table: null,
+        message: null,
+        erreur:
+          'ANY / ALL ne sont pas reconnus par SQLite, le moteur utilisé sur le site (ils le sont en MySQL et Oracle). Remplace « > ALL (SELECT x …) » par « > (SELECT MAX(x) …) » et « > ANY (SELECT x …) » par « > (SELECT MIN(x) …) ».',
+      }
+    // Instructions valides en MySQL / Oracle mais absentes de SQLite
+    if (/syntax error/.test(brut)) {
+      if (/\bTRUNCATE\s+TABLE\b/i.test(requete))
+        return { table: null, message: null, erreur: 'TRUNCATE TABLE n\'existe pas en SQLite, le moteur du site (il existe en MySQL et Oracle). Utilise « DELETE FROM nom_table; » qui vide aussi la table.' }
+      if (/\bALTER\s+TABLE\b[\s\S]*\b(MODIFY|ALTER\s+COLUMN|ADD\s+CONSTRAINT|DROP\s+CONSTRAINT)\b/i.test(requete))
+        return { table: null, message: null, erreur: 'SQLite, le moteur du site, accepte seulement ALTER TABLE … ADD COLUMN, RENAME COLUMN, DROP COLUMN et RENAME TO. MODIFY, ALTER COLUMN et ADD CONSTRAINT existent en MySQL et Oracle : tu peux les écrire sur ta copie, mais pas les exécuter ici.' }
+    }
+    return { table: null, message: null, erreur: traduireErreur(brut) }
   } finally {
     db.close()
   }

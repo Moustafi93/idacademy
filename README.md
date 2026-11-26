@@ -30,12 +30,12 @@ npm run test:base  # vérifie les règles de sécurité de la base (57 tests)
 - Page de chaque matière avec ses chapitres (2 gratuits, le reste en Premium)
 - Leçons avec texte, code, mot du dictionnaire et mini-quiz corrigé
 - Contenu rédigé (25 leçons), chacune avec résumé vidéo, cours détaillé, exercices d'application et sujets type BTS corrigés :
-  - Algorithmique : chapitres 1 à 3 (variables, conditions, boucles)
+  - Algorithmique : chapitres 1 à 3 gratuits (variables, conditions, boucles), chapitres 4 à 9 premium (tableaux, procédures et fonctions, récursivité, tris et recherches, enregistrements et fichiers, listes chaînées, piles et files) — matière complète
   - Base de données : chapitres 1 et 2 (modèle relationnel, normalisation)
   - Méthodologie Merise : chapitres 1 et 2 (système d'information, dictionnaire des données)
-  - Base de données (premium) : chapitres 5 et 6 (Requêtes SELECT, Jointures et regroupements)
+  - Base de données (premium) : chapitres 3 à 8 (Algèbre relationnelle, Créer des tables en SQL, Requêtes SELECT, Jointures et regroupements, Sous-requêtes, Mises à jour, contraintes et vues) — matière complète
   - Web : chapitres 1 et 2 (HTML, CSS)
-  - Langages Pascal et C : chapitres 1 et 2 gratuits (compilation, syntaxe de base), chapitres 3 et 4 premium (conditions et boucles, tableaux et chaînes)
+  - Langages Pascal et C : chapitres 1 et 2 gratuits (compilation, syntaxe de base), chapitres 3 à 9 premium (conditions et boucles, tableaux et chaînes, fonctions et procédures, pointeurs, structures, fichiers, allocation dynamique) — matière complète
 - Terminal SQL intégré (SQLite dans le navigateur, base d'exemple « Scolarité ») : exemples exécutables dans les leçons et exercices corrigés automatiquement
 - Résumés vidéo enrichis : chaque résumé se termine par 2 exemples concrets (situation réelle → solution → résultat) et un défi « À toi de jouer » avec temps de réflexion ; format vertical 9:16 sur téléphone
 - Éditeur HTML / CSS avec aperçu en direct et vérification automatique de la page
